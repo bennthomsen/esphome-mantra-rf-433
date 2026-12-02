@@ -8,8 +8,6 @@ namespace mantra_rf_433 {
 static const char *const TAG = "mantra_rf_433";
 
 void MantraRf433Bridge::setup() {
-  if (this->receiver_ != nullptr)
-    this->receiver_->register_listener(this);
 }
 
 void MantraRf433Bridge::dump_config() {
