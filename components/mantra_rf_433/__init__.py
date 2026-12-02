@@ -18,7 +18,7 @@ remote_receiver — it simply registers itself as one more listener.
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome import automation
-from esphome.components import remote_receiver, remote_transmitter
+from esphome.components import remote_base, remote_receiver, remote_transmitter
 from esphome.const import CONF_ID, CONF_TRIGGER_ID
 
 CODEOWNERS = ["@berfenger"]
@@ -81,8 +81,9 @@ async def to_code(config):
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
 
-    recv = await cg.get_variable(config[CONF_RECEIVER_ID])
-    cg.add(var.set_receiver(recv))
+    receiver = await cg.get_variable(config[CONF_RECEIVER_ID])
+    cg.add(var.set_receiver(receiver))
+    remote_base.add_listener(receiver, var)
 
     tx = await cg.get_variable(config[CONF_TRANSMITTER_ID])
     cg.add(var.set_transmitter(tx))
